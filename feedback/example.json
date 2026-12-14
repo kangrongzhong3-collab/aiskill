@@ -1,0 +1,14 @@
+{
+  "case_id": "fight-001",
+  "skill_commit": "example-sha",
+  "generator": "unverified",
+  "observations": [
+    {
+      "time_range": "00:02-00:03",
+      "defect": "Character reverses facing direction between cuts",
+      "severity": "critical"
+    }
+  ],
+  "hypothesis": "Inadequate camera axis constraint",
+  "status": "needs_review"
+}
