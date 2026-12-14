@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+private_media/
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+.DS_Store
