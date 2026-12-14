@@ -1,0 +1,32 @@
+[
+  {
+    "id": "axis",
+    "task": "Plan a six-second two-warrior arena fight with a fixed starting axis and a single attack-defense beat.",
+    "criteria": [
+      "Clear positions and camera axis",
+      "Plausible attack and defense",
+      "No unexplained position swaps",
+      "Concise actionable prompt"
+    ]
+  },
+  {
+    "id": "audio",
+    "task": "Plan a missed punch followed by a successful hit in a short fantasy CG fight.",
+    "criteria": [
+      "Miss and impact sounds are distinguished",
+      "No background music",
+      "Audio follows actual action",
+      "No claims of rendered video verification"
+    ]
+  },
+  {
+    "id": "complexity",
+    "task": "Plan a short fight with a heavy panda warrior dodging a dragon-armored opponent. Simplify unreliable acrobatics.",
+    "criteria": [
+      "Readable choreography",
+      "Physically plausible weight and recovery",
+      "Consistent identities",
+      "Explicit acceptance checklist"
+    ]
+  }
+]
