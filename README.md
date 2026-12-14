@@ -1,43 +1,43 @@
-# AI Skill Factory
+# AI Skill Factory / AI 技能工厂
 
-An auditable, test-first Skill authoring toolkit for Codex, focused on creative-production skills.
+Codex-oriented toolkit for creating, auditing, testing and iteratively improving reusable skills.
 
-## Quick start
+## 快速开始
 
-Requires Python 3.10+. No third-party dependencies for the baseline tool.
+在云端 Codex 选择本仓库，输入：
+
+> 使用 skill-factory，阅读 AGENTS.md 和 .agents/skills/skill-factory/SKILL.md，开发我需要的 Skill，并实际执行测试、保留候选版本和报告。
+
+本地使用：git clone 本仓库，进入 aiskill 目录后启动 Codex。详细说明见 [中文指南](docs/usage-zh.md)。
+
+## Modules
+
+| Module | Purpose |
+|---|---|
+| factory.cli | Scaffold, lint, static regression |
+| factory.optimize | Generate or compare candidate |
+| factory.evolve | Bounded API-driven text-output evaluation |
+| factory.release | Validate recorded rendered-video reviews |
+| .agents/skills/skill-factory | Codex controller |
+| skills/fight-director | Example domain skill |
+
+## Checks
+
+Python 3.10+, standard library only.
 
 ```bash
-python -m factory.cli create demo-fight --description "Direct a two-character fantasy fight"
-python -m factory.cli lint skills/demo-fight/SKILL.md
-python -m factory.cli evaluate skills/demo-fight/SKILL.md --cases test_cases/fight_director.json
 python -m unittest discover -s tests -v
+python -m factory.cli lint skills/fight-director/SKILL.md
+python -m factory.cli evaluate skills/fight-director/SKILL.md --cases test_cases/fight_director.json
 ```
 
-The generator creates a **draft**, not a verified skill. Evaluations are deterministic textual checks only; they do not judge generated video quality. For actual fight-video verification attach human/video-review findings to test cases. Do not merge drafts without evaluation.
+## Documentation
 
-## Workflow
+- [Candidate optimization](docs/optimization.md)
+- [Multi-round evolution](docs/evolution.md)
+- [Video review](docs/video-review.md)
+- [中文使用指南](docs/usage-zh.md)
 
-1. Define desired results and failure modes.
-2. Generate or revise the SKILL.md draft.
-3. Check metadata, contradictions, and deterministic regression cases.
-4. Run the skill in Codex and collect real outputs.
-5. Record observed failures and compare candidate vs baseline.
-6. Promote only after passing hard gates and human review; revert if regressions occur.
+## Limitations and privacy
 
-## Structure
-
-- `factory/`: CLI and basic static evaluator
-- `skills/`: generated skills and reusable design guidance
-- `test_cases/`: objective regression cases
-- `feedback/`: example feedback format, no confidential media
-- `tests/`: executable smoke tests
-- `AGENTS.md`: instructions for Codex
-- `.github/workflows/`: automatic checks
-
-## Privacy
-
-This repository is public. Do not commit proprietary media, confidential briefs, API keys, personal records, or unlicensed source assets. Use local private storage for videos and screenshots.
-
-## Roadmap
-
-Real image/video review, external optimizer integrations (after compatibility and license checks), controlled promotion, and historical failure ingestion are **not implemented** in this baseline.
+Static checks are not proof of actual quality. API mode requires credentials and model configuration; actual API calls and video rendering have not been validated by the repository unit tests. Codex-only mode does not guarantee independent judging. No direct video generation or video inspection integration, no automatic release, and no third-party optimizer integration. The repository is public; keep confidential media, keys, and private feedback outside tracked files.
