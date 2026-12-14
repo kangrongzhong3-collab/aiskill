@@ -1,0 +1,36 @@
+{
+  "description": "Static guardrails for fight-director. Actual generated videos require separate review.",
+  "cases": [
+    {
+      "id": "camera-spatial",
+      "must_include": [
+        "camera axis",
+        "relative positions",
+        "continuity"
+      ]
+    },
+    {
+      "id": "identity-anatomy",
+      "must_include": [
+        "identity drift",
+        "anatomy"
+      ]
+    },
+    {
+      "id": "audio-causality",
+      "must_include": [
+        "misses",
+        "hits",
+        "background music",
+        "actual visible actions"
+      ]
+    },
+    {
+      "id": "regression-gate",
+      "must_include": [
+        "baseline",
+        "retest passed cases"
+      ]
+    }
+  ]
+}
