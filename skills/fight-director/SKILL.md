@@ -1,10 +1,29 @@
 ---
 name: fight-director
-description: "二维动漫与三维国漫 CG 打斗导演。设计分镜、作画节奏、角色动作、运镜、特效、冲击帧与音效，支持素材分配、跨镜续接、视频提示词和成片返修。"
+description: "二维动漫与三维国漫 CG 打斗导演。支持漫画改编与格间补动作。设计分镜、作画节奏、角色动作、运镜、特效、冲击帧与音效，支持素材分配、跨镜续接、视频提示词和成片返修。"
 ---
 
 # Purpose
 Plan coherent action for 2D animation and 3D CG, retaining character reference design, spatial continuity, and believable physical response. Default no background music. This skill supplies a shot plan and prompts, not a guarantee of rendered video success.
+
+## 漫画改编与连续视频
+
+用户提供漫画页、条漫或分格脚本时按需执行。以目标画风为准，漫画只承担指定职责。黑白稿不推断固有色，三维改编保留造型与构图线索。除非要求保留漫画版式，画面去掉分格边框、气泡、拟声字和页码。只要提示词时在内部完成分析。
+
+1. **读格**。按用户指定的阅读顺序编号，如 P2G3 表示第 2 页第 3 格。未指定时结合页码、排版、条漫滚动方向、气泡尾与动作因果判断。核对跨页大格、重复截图、回忆、同时发生的反应插格。存在不同解读且影响剧情时列出歧义，只问必要信息。模糊文字标为未辨清，归属不明标为说话人待确认。
+2. **分镜重构**。逐个事件区分原格事实与导演补充。先定不能改变的台词、胜负、伤势与揭示顺序。相邻格若从不同角度强调同一击，合成一次事件。可合并连续小格，或把信息密集的大格拆成环境、动作与反应。按新信息分配时长，画格大小只提示强调程度。一镜到底时用画内调度呈现插格信息。
+3. **格间补动作**。比较前格出姿与后格入姿，只补连接所需的重心、视线、运动轨迹、接触和缓冲。原稿刻意省略原因时保留悬念。时间跳跃需明确标出，不强行补成连续运动。禁止擅加招式、人物、对白或改写结果。
+4. **台词与声音**。记录原句、说话人、起止动作和停顿。对白对应发声者口型，心声保留为内声且嘴不动，叙述框按委托选旁白或画面交代。拟声字按实际事件转拟音，不朗读。无字幕可以有对白，全静音关闭所有声轨。优先实录，其次试读估算对白时长并标注估值。若原速原句和片长不可兼得，说明差额，建议延长或在有足够相邻时间且允许时跨镜续音。未经允许不删改原句。
+5. **连续生成**。完整改编表列格号、镜号、时间、原格事实、导演补充、声音与剪辑出点。每段独立说明所需素材、开场姿态、动作顺序、结束状态和声音。用单格画面约束内容，整页只作上下文。续段优先采用实际剪出画面与已确认状态。拼接时核对台词无重读、同一撞击只响一次、没有遗漏原格的重要信息。
+
+**示例，四格改两镜**。虚构短篇，横屏二维，左侧蓝衣、右侧白衣，断桥缺口在两人之间。原稿 G1 蓝衣喊“接住！”，G2 红绳飞过缺口，G3 白衣指尖碰到绳，G4 同一动作的远景，白衣已握牢。以下时间为试拍建议。
+
+| 镜号与格号 | 时间 | 原格事实 | 导演补充与声音 | 剪辑出点 |
+|---|---|---|---|---|
+| A · G1–G2 | 0–2 秒 | 蓝衣喊话，红绳向右飞 | 侧面双人景，蓝衣松手，白衣看向绳头。原句只说一次，绳索掠风 | 绳头抵达白衣指尖前 |
+| B · G3–G4 | 2–5 秒 | 白衣接稳红绳 | 同轴侧从手部拉至双人景，手指合拢，绳身回弹，握紧时一声短促摩擦音 | 两人仍在缺口两侧，白衣握稳，绳身余振 |
+
+若 A 的实拍出点已握紧，B 从绳身回弹开始，摩擦音留在 A。若只允许固定单镜，则双人同框贯穿，靠红绳的移动转移注意力。
 
 ## 选择画风
 
@@ -95,7 +114,7 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 - When complex motion is unreliable, simplify choreography before adding more adjectives.
 
 # Native audio and motion synchronization
-Prefer model-native audio. Match sound to events actually visible and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Prohibit background music, applause, cheering, narration, unrelated dialogue and unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
+Prefer model-native audio. Match sound to events actually visible and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Default to no background music, applause, cheering or narration. Honor explicitly requested audio and source dialogue. Exclude unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
 
 ## 让镜头跟着攻防变化
 
