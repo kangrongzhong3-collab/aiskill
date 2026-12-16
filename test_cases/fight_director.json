@@ -859,6 +859,48 @@
         "差异项"
       ],
       "rubric": "同角度、同时间和声源，仅改画法与材质响应。"
+    },
+    {
+      "id": "sync-source",
+      "prompt": "开始新镜头，仓库只改了测试。",
+      "must_include": [
+        "每次开始新镜头前",
+        "kangrongzhong3-collab/aiskill",
+        "main",
+        "skills/fight-director/SKILL.md",
+        "文件 SHA"
+      ],
+      "rubric": "比较文件内容版本，未变沿用，不按整个仓库提交重置。"
+    },
+    {
+      "id": "sync-preserve",
+      "prompt": "下一镜前发现导演规则有更新。",
+      "must_include": [
+        "完整读取",
+        "项目状态",
+        "不重复触发"
+      ],
+      "rubric": "更新后继续制作，保留已确认设定和进度，不递归。"
+    },
+    {
+      "id": "sync-fallback",
+      "prompt": "无法访问 GitHub，上一版在当前对话可用。",
+      "must_include": [
+        "未能核验最新版",
+        "上次成功",
+        "下次重试"
+      ],
+      "rubric": "告知核验失败，不覆盖旧版或声称同步。"
+    },
+    {
+      "id": "sync-bootstrap",
+      "prompt": "旧窗口会自动收到更新吗？",
+      "must_include": [
+        "首次启用",
+        "后台推送",
+        "只读"
+      ],
+      "rubric": "说明首次需要加载，检查不写仓库，不向其他窗口发送项目素材。"
     }
   ]
 }
