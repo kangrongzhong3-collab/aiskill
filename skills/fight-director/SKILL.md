@@ -20,6 +20,16 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 # Native audio and motion synchronization
 Prefer model-native audio. Match sound to events actually visible and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Prohibit background music, applause, cheering, narration, unrelated dialogue and unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
 
+## 让镜头跟着攻防变化
+
+借鉴打斗片时，先用一句话写清谁占主动、哪一刻改变局面、最后谁停在哪里。用速度反差突出这次变化。参考片中红白弧光交汇时轮廓短暂稳定，随后视线沿白光急速前移，最后从俯视远景转到人物收势。按剧情选取其中的节拍。
+
+- **接近与交锋**。先让观众看清间距和来向，接近过程可快，交点短暂稳住。相持时人物重心稳定，环境仍在动，靠衣摆、飘尘和流光延续压力。若首帧已经接触，直接接反应，省去再次起手。
+- **转折与跟拍**。按剧情选择跟随对象。要看能量去向就顺着光迹走，要看谁被打飞就跟着受力者走。切镜前后沿用同一运动方向与进度，单次重击只命中一次。背景可掠过，脸、接触处和落点要清楚。
+- **结果镜头**。用旧地标交代移动距离，或让前景人物收势、后景显出对手落点。时间紧先删重复特写和途中跟拍，留下触发和结果。固定机位一镜到底时保留构图，用画内动作快慢和环境余势完成节奏，禁止额外切镜、推拉或添加剧情外的击飞。
+
+静音常速回看，若看不清转折，先缩短遮挡或减弱拖影。若认不出落点，延长结果镜头，避免倒回原站位。
+
 ## 从参考片提取动态特效
 
 先区分画面可见变化和推测的制作方法。按动作选用下列效果，保留本片技能色、人物造型和镜头限制。写提示词时说清特效从哪里出现、沿什么路径变化、何时消退。
