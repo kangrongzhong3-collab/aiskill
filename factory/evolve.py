@@ -5,6 +5,7 @@ import json
 import os
 import urllib.request
 from pathlib import Path
+from factory.cli import read_skill
 from factory.optimize import propose, compare
 
 def call(system, data, model):
@@ -46,7 +47,7 @@ def main():
     if not 1<=len(tasks)<=8 or len({x["id"] for x in tasks})!=len(tasks): p.error("provide 1..8 uniquely identified tasks")
     cases=json.loads(a.cases.read_text(encoding="utf-8"))
     feedback=json.loads(a.feedback.read_text(encoding="utf-8"))
-    best=a.baseline.read_text(encoding="utf-8")
+    best=read_skill(a.baseline)
     executor=os.environ["SKILL_FACTORY_MODEL"];judge=os.environ["SKILL_FACTORY_JUDGE_MODEL"]
     a.output.mkdir(parents=True,exist_ok=False)
     def save(name,obj):

@@ -4,7 +4,7 @@ import json
 import os
 import urllib.request
 from pathlib import Path
-from factory.cli import lint_text, evaluate
+from factory.cli import lint_text, evaluate, read_skill
 
 def propose(baseline, feedback, cases):
     key = os.environ["OPENAI_API_KEY"]
@@ -33,11 +33,11 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--candidate",type=Path,help="Evaluate a Codex-generated candidate without API access")
     a=p.parse_args()
-    baseline=a.baseline.read_text(encoding="utf-8")
+    baseline=read_skill(a.baseline)
     cases=json.loads(a.cases.read_text(encoding="utf-8"))
     feedback=json.loads(a.feedback.read_text(encoding="utf-8"))
     if a.output.exists(): p.error("Output directory already exists; choose a fresh experiment")
-    candidate=a.candidate.read_text(encoding="utf-8") if a.candidate else propose(baseline,feedback,cases)
+    candidate=read_skill(a.candidate) if a.candidate else propose(baseline,feedback,cases)
     report=compare(baseline,candidate,cases)
     a.output.mkdir(parents=True,exist_ok=False)
     (a.output/"SKILL.md").write_text(candidate,encoding="utf-8")
