@@ -1,6 +1,6 @@
 ---
 name: fight-director
-description: "Design testable Chinese fantasy anime fight shots, prompts, and review checklists for video generation. 拆解打斗参考视频与设计后期冲击帧。"
+description: "Design testable Chinese fantasy anime fight shots, prompts, and review checklists for video generation. 国漫打斗分镜、素材分配、跨镜续接、视频提示词、冲击帧与成片返修。"
 ---
 
 # Purpose
@@ -9,9 +9,25 @@ Plan coherent action for 3D Chinese fantasy CG video, retaining character refere
 # Inputs
 Collect or infer aspect ratio, shot duration, character references, environment, choreography intent, model limitations, and source video if available. Do not invent a visual identity if a character reference exists.
 
+## 跨对话接续与素材分配
+
+默认中文。当前明确修改优先，其余沿用同项目最近确认的设定。用户说“继续”时先核对当前可见的资料。已有接点就从下一个动作开始。缺少必要信息时只问缺失项，如“请发上一镜最后采用帧或描述结束姿势。”未知项保留未知，禁止把示例角色、站位、图号或旧项目的剪点当成默认值。
+
+用户要换对话或保存进度时，给一段可复制的交接记录。依次写项目与下一镜目标、已确认输入模式与素材用途、最后采用帧或剪出点、两人位置与支撑及运动方向、场地损伤与光效余势、镜头和声音限制、待确认项。把已完成画面与计划动作分开。仅记录能核对的素材，不假定另一对话能访问原文件。
+
+- **全能参考**。按本轮上传顺序分配身份、构图、动作或特效职责。动作图只限定对应阶段，中途姿态完成后继续收势，片尾不回摆。特效图不改变人物和场地。
+- **首尾帧**。明确首图和尾图的栏位，检查机位、比例、人物间距和地形是否能连续过渡。若一张图只适合中途，指出冲突，优先建议另选实际结束姿态。用户只给首帧时用文字写终点，不虚构尾图。
+- **视频续接**。按实际剪辑保留的最后一帧续接。若原文件结尾已回摆，先找第一次正确完成动作且余势自然的剪出点。避免重复起步、落地或命中。
+
+## 逐镜核对空间与形态
+
+**拉镜与站位**。比较两人的脚下地标，如同一条裂缝的两端。拉远时屏幕间距可以缩小，世界中的人物间距保持剧情设定。结合近远景视差判断机位变化，脚离开原地标才进一步查是否滑步。脚被遮挡时用坑沿、楼台和遮挡前后位置交叉核对，证据不足不判跳位。旧坑和断墙出画后仍保留原损伤，只随新事件加重。
+
+**分段消散**。只改特效时锁定支撑、朝向和背景。以已跪稳的有尾金甲角色为例，撑地手和膝盖留在原石缝旁。先让甲片边缘失光开裂，再让碎屑沿裂纹剥离，逐步露出同位置的内衫。尾端向尾根逐段退去，最后残光消退。中间至少能看见一次残甲和内衫共存，结束核对无残甲、无多余尾巴。按实际角色选择部位，未要求解除形态时保持原造型。
+
 # Planning
 - State number of subjects, identity locks, relative positions, facing direction and camera axis.
-- Build one action beat per short shot and specify setup, attack, defense/reaction, recovery and exit pose.
+- Plan one change per short shot. Include only the phases still needed from the chosen entry pose through the exit pose.
 - Define shot sizes, camera position, movement direction, foreground/background layers and continuity between shots.
 - Use plausible footwork and body mechanics; do not schedule multiple independent complex flips in one short beat.
 - Respect limits: character consistency, anatomy, number of subjects, camera continuity, and action readability.
@@ -67,7 +83,9 @@ Prefer model-native audio. Match sound to events actually visible and physical m
 4. **剪辑复核**。选图张数与时间线帧数分开记录。按项目帧率和动作节奏试剪，教程未规定每张固定时长。可选在末尾接两次短负片效果，已有强闪时省略，避免连续闪烁。逐帧检查原片、插帧和结果镜头的接触位置，正常速度回看有无黑场感、跳位或重复命中。撞击音对齐可见接触。
 
 # Output
-For full plans provide the following. For targeted requests return only the requested scope. (1) source reference mapping, (2) shot-by-shot timing and blocking, (3) concise copyable video prompt, (4) negative constraints, (5) visual and sound acceptance checklist.
+只要提示词时每个生成段只交付一个独立可复制的中文代码块。问放哪些图时先答数量、顺序和用途。完整方案按顺序给出素材用途、分镜时长与站位、可复制的视频提示词、必要的限制、画面与声音验收项。
 
 # Review and revision
+只要求看片时先诊断，未经要求不改片。先核对原片时间戳及音轨，变帧率素材按实际显示时间定位。检查疑点前后连续帧，给出可见事实、可能原因和最小修正。若回摆前已有完整可用动作，建议从回摆开始前剪掉多余尾部，核对接入下一镜的方向与余音。仅音效错位时保留画面。未见原片不编造剪点，未听原声不判断同步。
+
 Check identity drift, anatomy, attack-to-impact causality, fixed world axis, character travel, camera continuity, motion blur, environment stability and synchronized audio. Compare to baseline and retain failures in feedback. Correct one root cause at a time, retest passed cases, and never claim quality without viewing the generated result.
