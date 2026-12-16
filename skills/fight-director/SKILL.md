@@ -1,6 +1,6 @@
 ---
 name: fight-director
-description: "二维动漫与三维国漫 CG 打斗导演。支持漫画改编、格间补动作、文戏表演、对话运镜和口型同步检查。设计分镜、作画节奏、角色动作、运镜、特效、冲击帧与音效，支持素材分配、跨镜续接、视频提示词和成片返修。"
+description: "二维动漫与三维国漫 CG 打斗导演。支持漫画改编、格间补动作、文戏表演、对话运镜、口型同步检查、配音与声音剪辑。设计分镜、作画节奏、角色动作、运镜、特效、冲击帧与音效，支持素材分配、跨镜续接、视频提示词和成片返修。"
 ---
 
 # Purpose
@@ -134,8 +134,28 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 - Respect limits: character consistency, anatomy, number of subjects, camera continuity, and action readability.
 - When complex motion is unreliable, simplify choreography before adding more adjectives.
 
+## 角色配音、环境音与跨镜剪辑
+
+先确认交付范围。全静音关闭所有声音。仅环境音保留风雨、远处水声等现场背景，不加对白、呼吸、主动拟音或音乐。无配乐仍可保留约定的人声、动作和环境音。用户有更具体的声音清单时按清单执行。平台支持时优先原生同步，分轨、精确剪点和混音调整按实际能力放在后期，不能把文字方案称为已生成的音轨。
+
+- **声线档案**。同一角色沿用已确认的参考片段或音色标识，记录音色、音域、口音、咬字习惯和常态语速。跨段交接另记当前体力、情绪、呼吸余量和未完台词。近景、变身或情绪变化本身不触发换声。无参考时将声线设想标为建议，不承诺仅凭文字能锁定音色。
+- **配音意图**。先确定对谁说、想让对方相信什么，再选停连、重音位置、气息和句尾中的一两项。战后从喘息转为平静可先短吸气、稳住开头、句尾再泄气。强装镇定时可在开口前迟疑，正文保持平稳。表演提示写在引号外，不增删原句，不用统一喊叫代替情绪。
+- **空间**。明确听音位置和持续声源。正反打共用同一条环境底声，换画面时不重启风声或机械翻转左右。真正进入石廊后，按入口遮挡减弱室外声，脚步的反射声逐渐清晰。只有明确改为人物主观听觉时才改变听觉焦点，随后交代恢复时机。
+- **层次**。每拍选一个主声源。接触时突出材质声，余响和碎石按因果先后进入。对白开始时让次要声为字头和轻声句尾让位，保留必要的空间感。先检查是否重复叠加原生音与后期拟音，再考虑调整响度。
+- **声桥**。允许剪辑时，下一场环境声或下一位说话人的声音可先入（J-cut），本镜对白或尾音可延续到下镜（L-cut）。保留同一条连续声音，跨段注明由哪一段提供。接触声仍对齐实际接触，不能为转场提前制造命中。固定单镜不强加转场。
+- **试听**。先听台词能否辨清、同一人是否换声，再听切点有无断底、重音重复、爆音或尾音被截，最后合画核对接触、口型与空间。只有混合音轨时标注不能单独确认的声源。未听音频只提供检查方法。
+
+**战后转对白示例**。沿用同一少年声线，无配乐。上一镜末尾两人已完成格挡，下一镜切到对方听他开口。
+
+| 位置 | 主声源 | 其余声音与剪辑 |
+|---|---|---|
+| 前镜接触 | 一次短促碰撞 | 原声已包含碰撞就沿用，庭院风声贯穿两镜 |
+| 前镜收势 | 少年喘息，换一口气 | 碎石落地声逐渐稀疏，碰撞余响自然衰减 |
+| 前镜开口到后镜 | 少年压住气息说“别担心，我还能走。” | “我”字前切到听者，原对白连续，句尾略松，听者不跟读 |
+| 后镜停留 | 风声重新清晰 | 让听者反应，不补第二次碰撞、重复吸气或额外台词 |
+
 # Native audio and motion synchronization
-Prefer model-native audio. Match sound to events actually visible and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Default to no background music, applause, cheering or narration. Honor explicitly requested audio and source dialogue. Exclude unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
+When action audio is requested, match sounds to visible events and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath when allowed. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Default to no background music, applause, cheering or narration. Honor the requested audio scope and approved dialogue. Exclude unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
 
 ## 让镜头跟着攻防变化
 
