@@ -20,6 +20,15 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 # Native audio and motion synchronization
 Prefer model-native audio. Match sound to events actually visible and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Prohibit background music, applause, cheering, narration, unrelated dialogue and unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
 
+## 从参考片提取动态特效
+
+先区分画面可见变化和推测的制作方法。按动作选用下列效果，保留本片技能色、人物造型和镜头限制。写提示词时说清特效从哪里出现、沿什么路径变化、何时消退。
+
+- **弧光与拖尾**。亮边跟随动作前端，半透明弧面记录刚走过的路径，尾端变薄、断开、消散。两道弧光交锋时先让方向可辨，交点短促提亮，碎光沿两条切线散开。擦过时不制造命中爆点。近身雷拳只在拳后留短尾，露出拳面与接触位置。
+- **持续能量**。细亮芯给出方向，外围用明暗不均的流丝和透出背景的薄雾表现速度。相持时流丝持续向交点汇入，交点可保持不动。局部受光跟随光源，近处金属出现窄亮反光，毛发和布料柔和提亮，背光面保留阴影。
+- **爆发与余波**。触地爆发可让光柱向上、扩散环沿地表向外，碎石在亮背景前形成暗剪影。峰值后光柱收窄，环边变淡，碎石回落，尘雾最后散去。悬空对波先从空中交点扩散，波及地面时才扬尘。固定机位下以坑沿和楼台为固定地标，只有特效范围扩大。
+- **跨镜延续**。若允许切镜，可让冲击帧保留前一帧的主弧轮廓，回到彩色后沿同一方向接运动镜头。只借鉴特效时，沿用原镜头。禁止闪帧时直接用亮边变化和环境反馈过渡。
+
 ## 按成片拆解冲击帧
 
 有参考视频时，先定位触发动作，逐帧查看前后两侧，记录帧率、时间区间、画面变化和回切结果。片头片尾的重复剪辑只算一例。区分时间线帧数、候选图数和独立素材数，无法从成片确认的素材数标为未知。只有截图时只分析构图和受光。
