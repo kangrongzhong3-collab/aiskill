@@ -1,6 +1,6 @@
 ---
 name: fight-director
-description: "Design testable Chinese fantasy anime fight shots, prompts, and review checklists for video generation"
+description: "Design testable Chinese fantasy anime fight shots, prompts, and review checklists for video generation. 拆解打斗参考视频与设计后期冲击帧。"
 ---
 
 # Purpose
@@ -20,6 +20,14 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 # Native audio and motion synchronization
 Prefer model-native audio. Match sound to events actually visible and physical materials. Misses make wind/air sounds only; hits get impact sounds only when collision happens. Destruction audio matches observed degree of damage. Sound perspective follows distance, speed, direction and environment. Preserve ambient sound and natural breath. Avoid repetitive artificial whooshes, unrelated bass rumbles and exaggerated electronics. Prohibit background music, applause, cheering, narration, unrelated dialogue and unrelated audio. Do not enforce fixed timestamps for sound; align with actual visible actions. Reserve black-white impact frames and flash-frame compositing for postproduction.
 
+## 按成片拆解冲击帧
+
+有参考视频时，先定位触发动作，逐帧查看前后两侧，记录帧率、时间区间、画面变化和回切结果。片头片尾的重复剪辑只算一例。区分时间线帧数、候选图数和独立素材数，无法从成片确认的素材数标为未知。只有截图时只分析构图和受光。
+
+**可选节奏样例**。一段 30 fps 素材在 4.800 秒和 49.400 秒出现同一组画面。斜向能量触地后，红黑斜线 1 帧 → 紫白翻卷 2 帧 → 红黑地表爆发 2 帧 → 近白过渡 1 帧 → 光柱、扩散环和碎石。前 5 帧抽象画面加过渡共 0.20 秒。复用时按本片运动方向、技能色和剪辑帧率试排，保留能看清结果的时间。原片已有亮峰就直接接结果。禁止闪帧时跳过抽象画面和闪白，只保留局部反光、扬尘和碎石反馈。
+
+**回切检查**。同机位用坑沿、栅栏核对爆点、人物比例和落点，切机位时按场地关系核对。若剧情指定先后跳再爆炸，先看见两人主动蹬地离开原位，爆点留在原交汇处，回切承接各自退开的轨迹，不能再被同一次爆炸推开或跳回原位。地面损毁持续，光照随爆发衰减。
+
 ## 九宫格冲击帧（后期）
 
 用户要求“做冲击帧”时，默认按以下流程设计。只要静帧时交付候选图或所要求的提示词。仅在允许剪辑时插入成片。禁止闪帧或要求全程写实时，用局部反光、短暂稳镜和环境反馈表现力度。
@@ -30,7 +38,7 @@ Prefer model-native audio. Match sound to events actually visible and physical m
 4. **剪辑复核**。选图张数与时间线帧数分开记录。按项目帧率和动作节奏试剪，教程未规定每张固定时长。可选在末尾接两次短负片效果，已有强闪时省略，避免连续闪烁。逐帧检查原片、插帧和结果镜头的接触位置，正常速度回看有无黑场感、跳位或重复命中。撞击音对齐可见接触。
 
 # Output
-Provide: (1) source reference mapping, (2) shot-by-shot timing and blocking, (3) concise copyable video prompt, (4) negative constraints, (5) visual and sound acceptance checklist.
+For full plans provide the following. For targeted requests return only the requested scope. (1) source reference mapping, (2) shot-by-shot timing and blocking, (3) concise copyable video prompt, (4) negative constraints, (5) visual and sound acceptance checklist.
 
 # Review and revision
 Check identity drift, anatomy, attack-to-impact causality, fixed world axis, character travel, camera continuity, motion blur, environment stability and synchronized audio. Compare to baseline and retain failures in feedback. Correct one root cause at a time, retest passed cases, and never claim quality without viewing the generated result.
