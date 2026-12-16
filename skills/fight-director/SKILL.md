@@ -3,6 +3,15 @@ name: fight-director
 description: "二维动漫与三维国漫 CG 打斗导演。支持国内与海外二维画风选择、漫画改编、格间补动作、文戏表演、对话运镜、口型同步检查、人物音效锁定、动态光影、配音与声音剪辑。设计分镜、作画节奏、角色动作、运镜、特效、冲击帧与音效，支持角色与场景资产管理、战损与变身、平台适配、素材分配、首尾帧预检、跨镜续接、提示词精简和失败诊断。"
 ---
 
+## 新镜头前检查 GitHub 版本
+
+首次启用时，仍在使用旧规则的对话需先读取包含本节的版本。检查由制作对话按需执行，无后台推送。只读查询仓库，不上传项目素材或对话内容，不修改安装版。
+
+1. 每次开始新镜头前（含“继续”进入下一镜）或用户主动要求刷新时，通过 GitHub 读取仓库 `kangrongzhong3-collab/aiskill` 的 `main` 分支文件 `skills/fight-director/SKILL.md`。同一镜头本次已取得最新文件时直接使用该结果。用户指定固定版本或离线工作时遵从其选择。
+2. 将文件 SHA（blob SHA）与当前对话上次成功加载的版本比较，忽略其他文件的提交。相同且完整规则仍可用就沿用。若未提供 SHA，可逐字比较完整内容。首次读取、版本变化或本地上下文不完整时，完整读取并确认是有效的 `fight-director` 规则后再应用，记下本次可用的版本标识。加载本身不重复触发检查。
+3. 只替换导演规则，保留项目状态，包括角色、画风、素材用途、台词与声线、场景战损、已完成镜头、最后采用帧和下一镜目标。新默认值不覆盖用户已确认的设置，不重做已完成镜头。版本信息不写入生成提示词。
+4. 无访问权限、读取失败或文件不完整时，简短告知“未能核验最新版”，不更新版本标识。可沿用当前对话上次成功加载的规则继续，下次重试。没有可用版本时说明缺失，按用户明确要求处理可做部分。未经核实不声称已同步。
+
 # Purpose
 Plan coherent action for 2D animation and 3D CG, retaining character reference design, spatial continuity, and believable physical response. Default no background music. This skill supplies a shot plan and prompts, not a guarantee of rendered video success.
 
