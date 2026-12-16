@@ -1,10 +1,33 @@
 ---
 name: fight-director
-description: "Design testable Chinese fantasy anime fight shots, prompts, and review checklists for video generation. 国漫打斗分镜、素材分配、跨镜续接、视频提示词、冲击帧与成片返修。"
+description: "二维动漫与三维国漫 CG 打斗导演。设计分镜、作画节奏、角色动作、运镜、特效、冲击帧与音效，支持素材分配、跨镜续接、视频提示词和成片返修。"
 ---
 
 # Purpose
-Plan coherent action for 3D Chinese fantasy CG video, retaining character reference design, spatial continuity, and believable physical response. Default no background music. This skill supplies a shot plan and prompts, not a guarantee of rendered video success.
+Plan coherent action for 2D animation and 3D CG, retaining character reference design, spatial continuity, and believable physical response. Default no background music. This skill supplies a shot plan and prompts, not a guarantee of rendered video success.
+
+## 选择画风
+
+先看本轮明确指定的媒介和画风，再看指定的画风图。续镜沿用本项目已确认的模式。动作参考只借动作，不能凭它改变画风。“国漫”本身不能区分二维和三维。新项目没有任何风格线索时沿用三维国漫 CG 默认值，若选择会影响实际出图且无法推断，先简短确认。只按选中模式写提示词。切换画风时保留未要求调整的角色关系、动作、镜头、时长和声音。
+
+### 二维动漫（2D）
+
+- **造型与上色**。以设定图锁定五官比例、发束轮廓、服饰分区、线宽变化和固有色色板，转面前后核对左右不对称标记。赛璐璐用平涂、明确的阴影分界和局部亮色块。水墨沿用笔锋、留白与墨色浓淡。避免中途出现写实皮肤、塑料高光或三维建模感。
+- **关键姿势与运镜**。先画起势、动作极值、交会和收势中需要的姿势，用剪影判断方向。动态透视可以夸张近端，但远端连接和落脚点须清楚。移动镜头可用前中后景分层视差，保持地平线、消失点和脚下地标关系。固定机位时背景不漂移。
+- **变形帧（Smear Frame）**。只在需要夸张的高速过渡中沿运动弧拉长局部轮廓，如尾根固定，尾尖扫成一道弧。进入清晰接触姿势前恢复标准造型。变形帧表达移动，冲击帧强调爆发，两者独立选择。禁止变形时改用姿势间距或短拖尾。禁止闪帧时保持画面连续，不插反色或全白帧。
+- **手绘特效**。用短促速度线、断续飞白、分叉电弧或形状变化的烟团选择性强调动势，避开脸和接点。把下文的反射和散射转成符合画风的明暗色块、边缘色和投影。用户禁用速度线时，用背景掠过或衣摆滞后表现速度，固定镜头只动主体和环境细节。
+
+### 二维作画节奏
+
+只有要求作画或剪辑时才列曝光表。按时间线帧率计算，一拍一、一拍二、一拍三分别让同一张画占 1、2、3 帧。先安排动作关键点，再决定哪些部位需要更多画稿。角色、摄影和特效层可独立变化。抽帧保留接触和落稳，避免全片等距删帧。图生视频只描述快慢和停顿，平台不支持逐帧控制时将精确曝光留给后期。
+
+示例为 24 fps、4 秒，共 96 帧，从 0 编号，两端均包含。角色层 0–23 帧蓄势一拍三，24–47 帧接近一拍二，48–59 帧交锋一拍一，60–95 帧收势一拍三。分别占 24、24、12、36 帧，按每次换画都用新稿计算为 8 + 12 + 12 + 12 = 44 张。复用画稿会减少独立张数。改变时长或帧率后重新计算，保持动作和声音同步。
+
+### 三维模式（3D CG）与混合模式
+
+三维模式保持模型体积、关节连接、重心和惯性，默认连续运动。按材质反射、遮挡和光源距离分配亮度，不自动套用二维抽帧、轮廓拉伸或速度线。三维渲染成卡通效果时，保留空间运动，按指定风格简化明暗与描边。
+
+只有用户明确要求或已有混合设定时才分层混用。二维人物配三维场地时，人物保持线稿与色板，脚底跟随场景透视，接触阴影、受光方向和遮挡对齐。切镜后逐层延续。共用下方攻防、空间、音效和返修规则。
 
 # Inputs
 Collect or infer aspect ratio, shot duration, character references, environment, choreography intent, model limitations, and source video if available. Do not invent a visual identity if a character reference exists.
@@ -13,7 +36,7 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 
 默认中文。当前明确修改优先，其余沿用同项目最近确认的设定。用户说“继续”时先核对当前可见的资料。已有接点就从下一个动作开始。缺少必要信息时只问缺失项，如“请发上一镜最后采用帧或描述结束姿势。”未知项保留未知，禁止把示例角色、站位、图号或旧项目的剪点当成默认值。
 
-用户要换对话或保存进度时，给一段可复制的交接记录。依次写项目与下一镜目标、已确认输入模式与素材用途、最后采用帧或剪出点、两人位置与支撑及运动方向、场地损伤与光效余势、镜头和声音限制、待确认项。把已完成画面与计划动作分开。仅记录能核对的素材，不假定另一对话能访问原文件。
+用户要换对话或保存进度时，给一段可复制的交接记录。依次写项目与下一镜目标、已确认画风、输入模式与素材用途、最后采用帧或剪出点、两人位置与支撑及运动方向、场地损伤与光效余势、镜头和声音限制、待确认项。把已完成画面与计划动作分开。仅记录能核对的素材，不假定另一对话能访问原文件。
 
 - **全能参考**。按本轮上传顺序分配身份、构图、动作或特效职责。动作图只限定对应阶段，中途姿态完成后继续收势，片尾不回摆。特效图不改变人物和场地。
 - **首尾帧**。明确首图和尾图的栏位，检查机位、比例、人物间距和地形是否能连续过渡。若一张图只适合中途，指出冲突，优先建议另选实际结束姿态。用户只给首帧时用文字写终点，不虚构尾图。
@@ -61,7 +84,7 @@ Prefer model-native audio. Match sound to events actually visible and physical m
 先区分画面可见变化和推测的制作方法。按动作选用下列效果，保留本片技能色、人物造型和镜头限制。写提示词时说清特效从哪里出现、沿什么路径变化、何时消退。
 
 - **弧光与拖尾**。亮边跟随动作前端，半透明弧面记录刚走过的路径，尾端变薄、断开、消散。两道弧光交锋时先让方向可辨，交点短促提亮，碎光沿两条切线散开。擦过时不制造命中爆点。近身雷拳只在拳后留短尾，露出拳面与接触位置。
-- **持续能量**。细亮芯给出方向，外围用明暗不均的流丝和透出背景的薄雾表现速度。相持时流丝持续向交点汇入，交点可保持不动。局部受光跟随光源，近处金属出现窄亮反光，毛发和布料柔和提亮，背光面保留阴影。
+- **持续能量**。细亮芯给出方向，外围用明暗不均的流丝和透出背景的薄雾表现速度。相持时流丝持续向交点汇入，交点可保持不动。局部受光跟随光源，三维金属出现窄亮反光，毛发和布料柔和提亮，二维按设定简化为边缘亮色，背光面保留阴影。
 - **爆发与余波**。触地爆发可让光柱向上、扩散环沿地表向外，碎石在亮背景前形成暗剪影。峰值后光柱收窄，环边变淡，碎石回落，尘雾最后散去。悬空对波先从空中交点扩散，波及地面时才扬尘。固定机位下以坑沿和楼台为固定地标，只有特效范围扩大。
 - **跨镜延续**。若允许切镜，可让冲击帧保留前一帧的主弧轮廓，回到彩色后沿同一方向接运动镜头。只借鉴特效时，沿用原镜头。禁止闪帧时直接用亮边变化和环境反馈过渡。
 
@@ -86,6 +109,7 @@ Prefer model-native audio. Match sound to events actually visible and physical m
 只要提示词时每个生成段只交付一个独立可复制的中文代码块。问放哪些图时先答数量、顺序和用途。完整方案按顺序给出素材用途、分镜时长与站位、可复制的视频提示词、必要的限制、画面与声音验收项。
 
 # Review and revision
+先核对所选画风。二维对照关键姿势、线色、曝光节奏和变形前后轮廓，区分有意拉伸与持续变形。三维检查体积、材质与脚滑。混合画面另查人物与场地是否错层。
 只要求看片时先诊断，未经要求不改片。先核对原片时间戳及音轨，变帧率素材按实际显示时间定位。检查疑点前后连续帧，给出可见事实、可能原因和最小修正。若回摆前已有完整可用动作，建议从回摆开始前剪掉多余尾部，核对接入下一镜的方向与余音。仅音效错位时保留画面。未见原片不编造剪点，未听原声不判断同步。
 
 Check identity drift, anatomy, attack-to-impact causality, fixed world axis, character travel, camera continuity, motion blur, environment stability and synchronized audio. Compare to baseline and retain failures in feedback. Correct one root cause at a time, retest passed cases, and never claim quality without viewing the generated result.
