@@ -1575,6 +1575,31 @@
         "回滚"
       ],
       "rubric": "检查不联网，不自动写入。"
-    }
+    },
+    {"id": "continuity-01", "prompt": "单张截图制作冲击帧", "must_include": ["单图一组", "九宫格"], "rubric": "核对单图一组、九宫格"},
+    {"id": "continuity-02", "prompt": "双人交锋后插帧", "must_include": ["双人左右", "爆点"], "rubric": "核对双人左右、爆点"},
+    {"id": "continuity-03", "prompt": "火与雷两次爆发", "must_include": ["雷用青蓝分叉", "火用橙红卷焰"], "rubric": "核对雷用青蓝分叉、火用橙红卷焰"},
+    {"id": "continuity-04", "prompt": "张臂聚火无人进攻", "must_include": ["蓄力不补来袭物"], "rubric": "核对蓄力不补来袭物"},
+    {"id": "continuity-05", "prompt": "九格有粗分隔线", "must_include": ["跨格污染", "split_impact_grid.py"], "rubric": "核对跨格污染、split_impact_grid.py"},
+    {"id": "continuity-06", "prompt": "项目帧率为分数", "must_include": ["帧数除以帧率", "validate_impact_assets.py"], "rubric": "核对帧数除以帧率、validate_impact_assets.py"},
+    {"id": "continuity-07", "prompt": "贴身重掌", "must_include": ["掌根压衣", "接触"], "rubric": "核对掌根压衣、接触"},
+    {"id": "continuity-08", "prompt": "施法时转腕", "must_include": ["掌纹随腕转动"], "rubric": "核对掌纹随腕转动"},
+    {"id": "continuity-09", "prompt": "能量照亮走廊", "must_include": ["近墙同步退光"], "rubric": "核对近墙同步退光"},
+    {"id": "continuity-10", "prompt": "兽化保留衣物", "must_include": ["变身服饰核对"], "rubric": "核对变身服饰核对"},
+    {"id": "continuity-11", "prompt": "兽耳变回人耳", "must_include": ["同侧耳廓只留一套"], "rubric": "核对同侧耳廓只留一套"},
+    {"id": "continuity-12", "prompt": "恢复原体型", "must_include": ["袖管余量"], "rubric": "核对袖管余量"},
+    {"id": "continuity-13", "prompt": "相邻柱子受损", "must_include": ["物件编号", "受损面"], "rubric": "核对物件编号、受损面"},
+    {"id": "continuity-14", "prompt": "第二次撞击后换机位", "must_include": ["累加战损"], "rubric": "核对累加战损"},
+    {"id": "continuity-15", "prompt": "背撞墙后扑地", "must_include": ["翻身支点"], "rubric": "核对翻身支点"},
+    {"id": "continuity-16", "prompt": "高速突进", "must_include": ["残影不得独立落脚"], "rubric": "核对残影不得独立落脚"},
+    {"id": "continuity-17", "prompt": "擦身慢动作", "must_include": ["恢复常速"], "rubric": "核对恢复常速"},
+    {"id": "continuity-18", "prompt": "气浪推镜", "must_include": ["近景先掠出"], "rubric": "核对近景先掠出"},
+    {"id": "continuity-19", "prompt": "内心独白", "must_include": ["内声不对口型"], "rubric": "核对内声不对口型"},
+    {"id": "continuity-20", "prompt": "变回人形的喘息", "must_include": ["同一口气"], "rubric": "核对同一口气"},
+    {"id": "continuity-21", "prompt": "警告后切黑", "must_include": ["末字收音"], "rubric": "核对末字收音"},
+    {"id": "continuity-22", "prompt": "接上镜眼部特写", "must_include": ["目光反打"], "rubric": "核对目光反打"},
+    {"id": "continuity-23", "prompt": "只上传试片", "must_include": ["空文本附片"], "rubric": "核对空文本附片"},
+    {"id": "continuity-24", "prompt": "另开新项目", "must_include": ["清空剧情绑定"], "rubric": "核对清空剧情绑定"},
+    {"id": "continuity-25", "prompt": "合并其他会话更新", "must_include": ["复查所有改动文件的 SHA", "项目状态"], "rubric": "核对复查所有改动文件的 SHA、项目状态"}
   ]
 }

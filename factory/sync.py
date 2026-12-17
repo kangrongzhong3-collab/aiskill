@@ -35,6 +35,9 @@ def validate(folder, cases=None):
     path = folder / "SKILL.md"
     entry = path.read_text(encoding="utf-8")
     expected = {"SKILL.md", *("references/" + n for _, n in ROUTE.findall(entry))}
+    if "<!-- impact-tools-v1 -->" in entry.splitlines():
+        expected.update({"scripts/split_impact_grid.py", "scripts/build_impact_video.py",
+                         "scripts/validate_impact_assets.py"})
     if set(files) != expected or not entry.startswith("---\nname: fight-director\n"):
         raise ValueError("Unexpected identity or module list")
     text = read_skill(path)

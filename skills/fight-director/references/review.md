@@ -17,3 +17,5 @@
 **同镜试拍示例**。控制条件为 4 秒固定中景，左侧橙衣少年面向右方，右侧画外同伴喘息。日光来自左上，右下掌心青光增强再消退。少年抬眼说“我没事。”结束时手放低，背景裂缝保留。无配乐。二维和三维各自展开成独立提示词，差异项只限画法和光照呈现。二维清线平涂让右颊、白色袖边出现边界清楚的青色亮块。三维保留皮肤体积和布料褶皱，掌光随距离衰减。两版都核对画外呼吸未移到少年身上、左上日光不翻转、结尾青光消失。案例不带入新项目。
 
 Check identity drift, anatomy, attack-to-impact causality, fixed world axis, character travel, camera continuity, motion blur, environment stability and synchronized audio. Compare to baseline and retain failures in feedback. Correct one root cause at a time, retest passed cases, and never claim quality without viewing the generated result.
+
+空文本附片且上下文指向验片时，核对实际画面与声音，给出时间、证据、影响与最小修复。区分必须修正、建议优化、轻微瑕疵、可保留，说明直接用、剪辑修复、局部重做或整段重做的依据，指出可续接帧。未能核实的声源或动作明确标注。
