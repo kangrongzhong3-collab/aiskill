@@ -47,3 +47,17 @@ python -m factory.cli evaluate skills/fight-director/SKILL.md --cases test_cases
 ## Limitations and privacy
 
 Static checks are not proof of actual quality. API mode requires credentials and model configuration; actual API calls and video rendering have not been validated by the repository unit tests. Codex-only mode does not guarantee independent judging. No direct video generation or video inspection integration, no automatic release, and no third-party optimizer integration. The repository is public; keep confidential media, keys, and private feedback outside tracked files.
+
+## 离线版本与镜头预检
+
+在可信的仓库副本中运行以下命令。它们不访问网络，面向已安装的 fight-director。status 比较本地安装与工作树的内容指纹，包括尚未提交的修改。要同步远端版本，先确认当前工作树与目标提交一致。
+
+```bash
+python -m factory.sync status
+python -m factory.sync apply
+python -m factory.sync rollback BACKUP_ID
+```
+
+apply 验证规则和测试后替换整个安装目录，旧目录保存在 Codex 主目录下的 fight-director-backups。保留返回的备份编号以便回滚。部署时避免并发写入。普通替换异常会恢复旧目录，进程被强制终止时应检查备份中的 previous。重新加载 Skill 后生效。
+
+lint 分别检查入口和每个模块的长度，合计超过 30000 字符仅提醒。冲突检查只覆盖部分明确中文指令，无法证明所有规则相容。镜头难度 D1–D5 和特效强度 L1–L5 各自独立。

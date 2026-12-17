@@ -4,7 +4,7 @@ import json
 import os
 import urllib.request
 from pathlib import Path
-from factory.cli import lint_text, evaluate, read_skill
+from factory.cli import lint_text, evaluate, read_skill, size_warnings
 
 def propose(baseline, feedback, cases):
     key = os.environ["OPENAI_API_KEY"]
@@ -21,7 +21,7 @@ def compare(baseline, candidate, cases):
     passed = {x["id"] for x in old["results"] if x["passed"]}
     regressions = [x["id"] for x in new["results"] if not x["passed"] and x["id"] in passed]
     errors = lint_text(candidate)
-    return {"baseline":old,"candidate":new,"regressions":regressions,"lint_errors":errors,
+    return {"baseline":old,"candidate":new,"regressions":regressions,"lint_errors":errors,"warnings":size_warnings(candidate),
             "eligible_for_review":not errors and not regressions and new["passed"],
             "promotion":"manual_review_required","note":"Static checks do not establish actual output improvement."}
 

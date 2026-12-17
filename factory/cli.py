@@ -10,6 +10,38 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 
+PART = re.compile(r"^<!-- module: ([a-z0-9_-]+\.md) -->$", re.M)
+
+
+def size_warnings(text: str) -> list[str]:
+    if len(text) > 30000:
+        return [f"Combined length {len(text)} chars; review module selection"]
+    return []
+
+
+# Conservative checks for explicit unconditional directives in a single beat.
+CONFLICTS = {
+    "forced-dolly": r"(?:所有|每个|全部)镜头(?:都|一律)?(?:必须|强制|始终)(?:使用|采用)?滑动变焦",
+    "camera": r"(?:固定机位|固定镜头|机位不动).{0,12}?(?:镜头|相机|机位|摄影机)(?:同时|必须|持续)?(?:前移|后移|后退|横移|跟拍|环绕)",
+    "position": r"(?:人物原地不动|双脚固定|锁定人物站位).{0,10}?人物(?:同时|必须)?(?:向前走|滑步|向摄影机靠近)",
+    "speed-lines": r"(?:禁用|禁止|不使用)速度线.{0,8}?(?:必须|强制|同时)(?:添加|使用|绘制)速度线",
+    "impact": r"(?:接触点|命中点)(?:必须|始终)清晰.{0,10}?(?<![不禁勿])(?:强光|特效)(?:完全|彻底)遮住(?:接触点|命中点)",
+    "silence": r"(?:完全静音|全程静音|无任何声音).{0,10}?(?:必须|同时|始终)?(?<![不禁勿])(?<!禁止)(?:保留|加入|播放)(?:环境声|音效|配乐|对白)",
+}
+
+
+def conflicts(text: str) -> list[str]:
+    errors = []
+    for number, line in enumerate(text.splitlines(), 1):
+        for beat in re.split(r"[。！？；]|随后|下一镜|之后|再切|改为|切至|然后|或改用", line):
+            if re.search(r"反例|错误示例|避免|不得|严禁|禁止写|不要写", beat):
+                continue
+            for key, pattern in CONFLICTS.items():
+                if re.search(pattern, beat):
+                    errors.append(f"fight-director line {number}: {key}")
+    return errors
+
+
 def lint_text(text: str) -> list[str]:
     errors = []
     m = FRONT.match(text)
@@ -22,8 +54,12 @@ def lint_text(text: str) -> list[str]:
         errors.append("name must be lowercase kebab-case")
     if not desc or not desc.group(1).strip():
         errors.append("description is required")
-    if len(text) > 30000:
-        errors.append("SKILL.md exceeds 30000 chars; split reference material")
+    parts = PART.split(text)
+    for label, body in zip(["SKILL.md", *parts[1::2]], parts[::2]):
+        if len(body) > 30000:
+            errors.append(f"{label} exceeds 30000 chars")
+    if name and name.group(1).strip("'\"") == "fight-director":
+        errors.extend(conflicts(text))
     if not text[m.end():].strip():
         errors.append("Skill instructions are empty")
     return errors
@@ -45,7 +81,7 @@ def read_skill(path: Path) -> str:
         content = target.read_text(encoding="utf-8").strip()
         if not content:
             raise ValueError(f"Empty reference: {name}")
-        modules[name] = f"## {title}\n\n{content}"
+        modules[name] = f"<!-- module: {name} -->\n## {title}\n\n{content}"
     if not modules:
         return entry
     summary = ROUTE.sub(r"- \1（见下文）", entry)
@@ -99,9 +135,9 @@ def main(argv=None) -> int:
         if args.command == "create":
             print(create(args.name, args.description))
         elif args.command == "lint":
-            read_skill(args.skill)  # verify linked files
-            errors = lint_text(args.skill.read_text(encoding="utf-8"))
-            print(json.dumps({"passed": not errors, "errors": errors}, ensure_ascii=False, indent=2))
+            text = read_skill(args.skill)
+            errors = lint_text(text)
+            print(json.dumps({"passed": not errors, "errors": errors, "warnings": size_warnings(text)}, ensure_ascii=False, indent=2))
             return int(bool(errors))
         elif args.command == "evaluate":
             text = read_skill(args.skill)

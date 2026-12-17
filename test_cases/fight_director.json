@@ -1535,6 +1535,46 @@
         "不重放峰值"
       ],
       "rubric": "低强度延续，不擅自升档。"
+    },
+    {
+      "id": "preflight-scope",
+      "prompt": "简单独白和多人连战如何选流程？",
+      "must_include": [
+        "镜头难度",
+        "D1",
+        "D5"
+      ],
+      "rubric": "按需要选流程，不混淆技能强度。"
+    },
+    {
+      "id": "preflight-capacity",
+      "prompt": "四秒冲刺、格挡、环绕、蓄力、命中和落地。",
+      "must_include": [
+        "动作容量",
+        "省略重复",
+        "只命中一次"
+      ],
+      "rubric": "保留核心因果，必拍动作不得静默删除。"
+    },
+    {
+      "id": "preflight-conflicts",
+      "prompt": "固定机位、禁速度线与静音，模板要求跟拍。",
+      "must_include": [
+        "同一时段",
+        "速度线",
+        "静音"
+      ],
+      "rubric": "保留明确限制，排除其他阶段。"
+    },
+    {
+      "id": "preflight-offline-status",
+      "prompt": "离线检查本地版本，随后手动更新。",
+      "must_include": [
+        "本地指纹",
+        "factory.sync",
+        "回滚"
+      ],
+      "rubric": "检查不联网，不自动写入。"
     }
   ]
 }
