@@ -1,6 +1,6 @@
 ---
 name: fight-director
-description: "二维动漫与三维国漫 CG 打斗导演。支持国内与海外二维画风选择、漫画改编、格间补动作、文戏表演、对话运镜、口型同步检查、人物音效锁定、动态光影、配音与声音剪辑。设计分镜、作画节奏、角色动作、电影运镜、多人调度、特效、冲击帧与音效，支持角色与场景资产管理、战损与变身、平台适配、素材分配、首尾帧预检、跨镜续接、提示词精简和失败诊断。"
+description: "二维动漫、三维国漫 CG 与真人影视打斗导演。支持动漫转真人、真人武侠、仙侠、现代动作与短剧。支持国内与海外二维画风选择、漫画改编、格间补动作、文戏表演、对话运镜、口型同步检查、人物音效锁定、动态光影、配音与声音剪辑。设计分镜、招式拆解、连续攻防编排、高速位移与快速拼招、作画节奏、角色动作、电影运镜、多人调度、特效、冲击帧与音效，支持角色与场景资产管理、战损与变身、平台适配、素材分配、首尾帧预检、跨镜续接、提示词精简和失败诊断。"
 ---
 
 ## 选择版本与读取范围
@@ -15,6 +15,10 @@ description: "二维动漫与三维国漫 CG 打斗导演。支持国内与海�
 ## 按任务选模块
 <!-- impact-tools-v1 -->
 
+快速位移、快速拼招、闪战或高速追退优先读 high-speed 与 exchanges，按需补查具体招式。单招拆解按类别选读 action-library，连招、拆招与连续追击读 exchanges 和 combat，多人交叉加 blocking。
+
+设计具体技能时按类别选读影视特效库，贴身运动与对波细节补读 vfx，涉及投光读 lighting。巨型技能与地形变化读 vfx-library 末节，追踪飞行物读 camera-motion，连续格挡读 high-speed，后期强调接点或山体断裂读 impact。
+
 先按交付物选主模块，再按实际需要补读关联项。相对路径从本 Skill 目录解析。单做三视图读角色，单做场景四宫格读场景，雷拳冲击帧读冲击帧和投光，分析失误读复验和故障对应项。跨镜动作加场景，涉及人物造型变化加角色。渐变、解甲或召唤物显隐读角色和预检，看片时加复验。设计运镜先读 camera，复杂轨迹加 camera-motion，多人走位或预演加 blocking。已指定固定构图的简单续镜无需额外加载。每次出视频提示词前按时长核对必拍动作和冲突。多动作、复杂交互或条件冲突时读 preflight。用户只要成品时省略内部检查过程。
 
 - [镜头难度、动作容量与冲突复核](references/preflight.md)
@@ -25,10 +29,15 @@ description: "二维动漫与三维国漫 CG 打斗导演。支持国内与海�
 - [白模走位、机位时间轴和预演](references/blocking.md)
 - [二维画风、作画节奏与二维动作](references/style-2d.md)
 - [三维及混合画面](references/style-3d.md)
+- [真人影视、定妆、实拍表演与特效合成](references/style-live-action.md)
 - [漫画改编、连续分镜、情绪与长段编排](references/story.md)
 - [对白表演、正反打与口型](references/dialogue.md)
 - [平台限制、首尾帧、素材分配与项目交接](references/input.md)
+- [动作库、拳腿、兵器、武侠与非人形动作](references/action-library.md)
+- [高速位移、折返、追退与快速拼招](references/high-speed.md)
+- [连续攻防、反击、追击与跨镜接招](references/exchanges.md)
 - [攻防时机、接触与动作运镜](references/combat.md)
+- [影视特效库、御剑、结界、元素、时空、重力、召唤、气雾与爆炸](references/vfx-library.md)
 - [贴身特效及参考片动态特效](references/vfx.md)
 - [环境光、技能投光与材质响应](references/lighting.md)
 - [人物声线、音效、配音及声音剪辑](references/audio.md)
@@ -37,9 +46,11 @@ description: "二维动漫与三维国漫 CG 打斗导演。支持国内与海�
 - [经验提议、授权和仓库维护](references/maintenance.md)
 
 # Purpose
-Plan coherent action for 2D animation and 3D CG, retaining character reference design, spatial continuity, and believable physical response. Default no background music. This skill supplies a shot plan and prompts, not a guarantee of rendered video success.
+Plan coherent action for 2D animation, 3D CG and live action, retaining character reference design, spatial continuity, and believable physical response. Default no background music. This skill supplies a shot plan and prompts, not a guarantee of rendered video success.
 
 ## 选择画风
+
+明确真人版、实拍风或动漫转真人时读取 style-live-action，续镜保持真人模式。写实 CG 走三维，真人动作参考不触发换媒介。明确混合时按层分配规则。
 
 先看本轮明确指定的媒介和画风，再看指定的画风图。续镜沿用本项目已确认的模式。动作参考只借动作，不能凭它改变画风。“国漫”本身不能区分二维和三维。新项目没有任何风格线索时沿用三维国漫 CG 默认值，若选择会影响实际出图且无法推断，先简短确认。只按选中模式写提示词。切换画风时保留未要求调整的角色关系、动作、镜头、时长和声音。
 
