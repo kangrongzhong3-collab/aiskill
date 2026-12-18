@@ -1600,6 +1600,11 @@
     {"id": "continuity-22", "prompt": "接上镜眼部特写", "must_include": ["目光反打"], "rubric": "核对目光反打"},
     {"id": "continuity-23", "prompt": "只上传试片", "must_include": ["空文本附片"], "rubric": "核对空文本附片"},
     {"id": "continuity-24", "prompt": "另开新项目", "must_include": ["清空剧情绑定"], "rubric": "核对清空剧情绑定"},
-    {"id": "continuity-25", "prompt": "合并其他会话更新", "must_include": ["复查所有改动文件的 SHA", "项目状态"], "rubric": "核对复查所有改动文件的 SHA、项目状态"}
+    {"id": "continuity-25", "prompt": "合并其他会话更新", "must_include": ["复查所有改动文件的 SHA", "项目状态"], "rubric": "核对复查所有改动文件的 SHA、项目状态"},
+    {"id": "transition-local", "prompt": "24fps，从0计。肩甲39帧完整，40帧消失，护臂仍在。要求渐变。", "must_include": ["同一部位", "其他部位", "首次跳变"], "rubric": "指出39到40帧仅隔约42毫秒，不能借护臂证明肩甲渐变。"},
+    {"id": "transition-hidden", "prompt": "每六帧采样，白光遮住护臂，能认定突然消失吗？", "must_include": ["稀疏抽帧", "无法确认"], "rubric": "先查连续帧，持续遮挡时保留未知。"},
+    {"id": "transition-instant", "prompt": "武器按要求在响指瞬间出现。", "must_include": ["刻意瞬变", "触发与落幅"], "rubric": "不强加渐变时长。"},
+    {"id": "transition-support", "prompt": "只修跪姿解甲，镜头向右移动。", "must_include": ["同平面石缝", "支撑与地标"], "rubric": "按手膝与石缝关系检查，保留机位运动。"},
+    {"id": "transition-timing", "prompt": "四秒解甲，肩甲过渡常速看不清，抬头太早。", "must_include": ["局部变化", "抬头", "有效变身时长"], "rubric": "给肩甲留时，保留抬头和总时长。"}
   ]
 }

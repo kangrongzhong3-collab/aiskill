@@ -14,6 +14,10 @@
 | 技能亮而角色不受光 | 亮峰前后比较朝光侧、背光侧与遮挡 | 只补光源位置和受光面，确认峰值局部提亮、消退后回到环境光，原动作不变 |
 | 喘息串人或声音重叠 | 核对声源归属、原生音和后期音轨 | 只改错误绑定或去掉重复音层，保留画面。跨切点试听同一人声线连续，撞击只响一次 |
 
+**逐部位复验**。仅对要求渐变的镜头，常速定位突兀处，再逐帧跟踪同一部位，记录最后完整、局部变化、首次完成对应的时间或帧号。说明帧号起点，按显示时间计算间隔。其他部位的变化和残光不计入该处的有效变身时长。
+- 相邻可见帧从整块完整直接到消失，标出首次跳变，优先补该处剥离过程。已有中间态但常速看不清，优先延长局部变化。保留已通过的动作。
+- 只有稀疏抽帧先补查连续帧。遮挡、出画或切镜造成证据缺口时标为无法确认。刻意瞬变只查触发与落幅。另用同平面石缝核对撑地手、膝盖和落点，镜头移动时不凭画面坐标判移位。
+
 **同镜试拍示例**。控制条件为 4 秒固定中景，左侧橙衣少年面向右方，右侧画外同伴喘息。日光来自左上，右下掌心青光增强再消退。少年抬眼说“我没事。”结束时手放低，背景裂缝保留。无配乐。二维和三维各自展开成独立提示词，差异项只限画法和光照呈现。二维清线平涂让右颊、白色袖边出现边界清楚的青色亮块。三维保留皮肤体积和布料褶皱，掌光随距离衰减。两版都核对画外呼吸未移到少年身上、左上日光不翻转、结尾青光消失。案例不带入新项目。
 
 Check identity drift, anatomy, attack-to-impact causality, fixed world axis, character travel, camera continuity, motion blur, environment stability and synchronized audio. Compare to baseline and retain failures in feedback. Correct one root cause at a time, retest passed cases, and never claim quality without viewing the generated result.
