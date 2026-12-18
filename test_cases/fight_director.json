@@ -1699,6 +1699,18 @@
     {"id": "effects-2d-8", "prompt": "收势接下一击", "must_include": ["仍在追击", "下一动作"], "rubric": "无摆拍停顿"},
     {"id": "effects-2d-9", "prompt": "后期多色冲击帧", "must_include": ["运动轴", "回彩接后果"], "rubric": "不重复攻击"},
     {"id": "effects-2d-10", "prompt": "禁闪生成提示词", "must_include": ["局部色块", "省略后期指令"], "rubric": "无黑白闪帧"},
-    {"id": "effects-2d-11", "prompt": "真人战斗只参考动作", "must_include": ["二维层", "参考片"], "rubric": "不自动切换媒介"}
+    {"id": "effects-2d-11", "prompt": "真人战斗只参考动作", "must_include": ["二维层", "参考片"], "rubric": "不自动切换媒介"},
+    {"id": "voice-profile-0", "prompt": "只有项目编号", "must_include": ["项目内部索引", "平台音色"], "rubric": "不冒充资产"},
+    {"id": "voice-profile-1", "prompt": "试配未确认", "must_include": ["试配", "未验证"], "rubric": "不冒称锁定"},
+    {"id": "voice-profile-2", "prompt": "受伤后换气", "must_include": ["只更新表演", "固定声线"], "rubric": "体力变化不换人"},
+    {"id": "voice-profile-3", "prompt": "多人混音参考", "must_include": ["干净片段", "单人基准"], "rubric": "避免误绑"},
+    {"id": "voice-profile-4", "prompt": "单音色平台两人说话", "must_include": ["独立声轨", "时间线合成"], "rubric": "防止串音"},
+    {"id": "voice-profile-5", "prompt": "台词中途反打", "must_include": ["画外句尾", "听者不代说"], "rubric": "只续未完部分"},
+    {"id": "voice-profile-6", "prompt": "解除变身", "must_include": ["共鸣随形态", "本人气息"], "rubric": "不换底声"},
+    {"id": "voice-profile-7", "prompt": "更换配音", "must_include": ["生效镜头", "新增版本"], "rubric": "旧镜保留"},
+    {"id": "voice-profile-8", "prompt": "同名角色新项目", "must_include": ["不跨项目", "最近一次有效参考"], "rubric": "不复用旧项目"},
+    {"id": "voice-profile-9", "prompt": "仅环境音", "must_include": ["声音白名单", "不注入人物声线"], "rubric": "关闭角色音"},
+    {"id": "voice-profile-10", "prompt": "音色漂移", "must_include": ["干声", "只重配该句"], "rubric": "优先修正归属"},
+    {"id": "voice-profile-11", "prompt": "转二维保留声音", "must_include": ["只调整画面", "版本"], "rubric": "画风不影响声线"}
   ]
 }
