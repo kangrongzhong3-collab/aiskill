@@ -19,6 +19,8 @@ description: "二维动漫、三维国漫 CG 与真人影视打斗导演。支�
 
 天气、烟尘、湿衣、地表变化和环境续接读 environment，涉及照明补读 lighting，有声要求按 audio 核对。
 
+二维战斗涉及动态特效、领域或大招时按需读 effects-2d，多色冲击帧后期另读 impact。
+
 设计具体技能时按类别选读影视特效库，技能强度、持续时间、贴身运动、对波和特效提前消失读 vfx，涉及投光读 lighting。巨型技能与地形变化读 vfx-library 末节，追踪飞行物读 camera-motion，连续格挡读 high-speed，后期强调接点或山体断裂读 impact。
 
 先按交付物选主模块，再按实际需要补读关联项。相对路径从本 Skill 目录解析。单做三视图读角色，单做场景四宫格读场景，雷拳冲击帧读冲击帧和投光，分析失误读复验和故障对应项。跨镜动作加场景，涉及人物造型变化加角色。渐变、解甲或召唤物显隐读角色和预检，看片时加复验。设计运镜先读 camera，复杂轨迹加 camera-motion，多人走位或预演加 blocking。已指定固定构图的简单续镜无需额外加载。每次出视频提示词前按时长核对必拍动作和冲突。多动作、复杂交互或条件冲突时读 preflight。用户只要成品时省略内部检查过程。
@@ -29,6 +31,7 @@ description: "二维动漫、三维国漫 CG 与真人影视打斗导演。支�
 - [运镜目的、速度曲线、移焦与滑动变焦](references/camera.md)
 - [稳定长镜头、环绕、俯冲、运镜参考与转场](references/camera-motion.md)
 - [白模走位、机位时间轴和预演](references/blocking.md)
+- [二维手绘特效、弧形拖尾、领域换色、空间撕裂与高潮收束](references/effects-2d.md)
 - [二维画风、作画节奏与二维动作](references/style-2d.md)
 - [三维及混合画面](references/style-3d.md)
 - [真人影视、定妆、实拍表演与特效合成](references/style-live-action.md)

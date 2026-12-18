@@ -1687,6 +1687,18 @@
     {"id": "effect-hold-6", "prompt": "重力场内蓄雷", "must_include": ["场内外持续差异", "不自动解除旧场"], "rubric": "维持承压"},
     {"id": "effect-hold-7", "prompt": "无光威压", "must_include": ["非发光技能", "运动和范围"], "rubric": "不强加彩光"},
     {"id": "effect-hold-8", "prompt": "主光正常只缺投光", "must_include": ["局部响应", "保留动作"], "rubric": "单变量修正"},
-    {"id": "effect-hold-9", "prompt": "遮挡中看不清", "must_include": ["出画", "证据不足"], "rubric": "不断言特效消失"}
+    {"id": "effect-hold-9", "prompt": "遮挡中看不清", "must_include": ["出画", "证据不足"], "rubric": "不断言特效消失"},
+    {"id": "effects-2d-0", "prompt": "二维青白雷拳借镜头", "must_include": ["人物识别色", "原技能色"], "rubric": "不继承紫雷"},
+    {"id": "effects-2d-1", "prompt": "清线平涂主形", "must_include": ["透景缺口", "明暗大形"], "rubric": "缩图仍可辨"},
+    {"id": "effects-2d-2", "prompt": "高速形变", "must_include": ["接触姿", "武器长度"], "rubric": "命中轮廓恢复"},
+    {"id": "effects-2d-3", "prompt": "反手斩击", "must_include": ["旧弧断开", "当前刃位"], "rubric": "不复制武器"},
+    {"id": "effects-2d-4", "prompt": "持续领域中收剑", "must_include": ["领域未解除", "只退局部亮边"], "rubric": "不提前恢复全场"},
+    {"id": "effects-2d-5", "prompt": "局部技能不换天", "must_include": ["普通局部发光", "照得到的表面"], "rubric": "不整屏染色"},
+    {"id": "effects-2d-6", "prompt": "撕裂后反打", "must_include": ["裂口内部", "地标定位"], "rubric": "场景不自动毁坏"},
+    {"id": "effects-2d-7", "prompt": "四秒固定机位大招", "must_include": ["固定画幅", "所需阶段"], "rubric": "不强加切镜"},
+    {"id": "effects-2d-8", "prompt": "收势接下一击", "must_include": ["仍在追击", "下一动作"], "rubric": "无摆拍停顿"},
+    {"id": "effects-2d-9", "prompt": "后期多色冲击帧", "must_include": ["运动轴", "回彩接后果"], "rubric": "不重复攻击"},
+    {"id": "effects-2d-10", "prompt": "禁闪生成提示词", "must_include": ["局部色块", "省略后期指令"], "rubric": "无黑白闪帧"},
+    {"id": "effects-2d-11", "prompt": "真人战斗只参考动作", "must_include": ["二维层", "参考片"], "rubric": "不自动切换媒介"}
   ]
 }
