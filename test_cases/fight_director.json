@@ -1794,6 +1794,11 @@
     {"id": "timing-purpose-5", "prompt": "解甲跳变", "must_include": ["修中间变化", "不延长变身后的空镜"], "rubric": "解甲跳变"},
     {"id": "impact-routing-0", "prompt": "生成冲击帧", "must_include": ["先读 references/impact.md", "九格预览仅为中间结果"], "rubric": "生成冲击帧"},
     {"id": "impact-routing-1", "prompt": "出冲击帧的图", "must_include": ["只要图时保留拆图包", "九张独立 PNG 压缩包"], "rubric": "出冲击帧的图"},
-    {"id": "impact-routing-2", "prompt": "只要单张或提示词", "must_include": ["明确要求单张", "仅要提示词时不生成文件"], "rubric": "只要单张或提示词"}
+    {"id": "impact-routing-2", "prompt": "只要单张或提示词", "must_include": ["明确要求单张", "仅要提示词时不生成文件"], "rubric": "只要单张或提示词"},
+    {"id": "impact-choice-hit", "prompt": "护甲受击已有亮峰", "must_include": ["护甲接触点", "删末格"], "rubric": "检查回切是否重复命中"},
+    {"id": "impact-choice-dash", "prompt": "持剑起势接台词", "must_include": ["同向细线", "字幕独立叠加"], "rubric": "只强化起势，避免虚构碰撞"},
+    {"id": "impact-choice-miss", "prompt": "跃起避过横斩", "must_include": ["靴底与刃线之间的空隙", "只接破风声"], "rubric": "保留闪避结果"},
+    {"id": "impact-redelivery", "prompt": "多组原包重新交付", "must_include": ["缺组和错序", "比对 SHA-256", "实际下载入口"], "rubric": "原包不变且交付状态可核实"},
+    {"id": "dash-blade-trail", "prompt": "追击时光带提前绕腰", "must_include": ["双方间距是否缩短", "刃后才留下", "脱离剑锋的时刻"], "rubric": "区分位移、挥剑与离体攻击"}
   ]
 }
