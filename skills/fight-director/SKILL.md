@@ -62,6 +62,8 @@ description: "二维动漫、三维国漫 CG 与真人影视打斗导演。支�
 - [环境光、技能投光与材质响应](references/lighting.md)
 - [角色音色档案、声音资产绑定与跨镜复用](references/voice-profile.md)
 - [人物声线、音效、配音及声音剪辑](references/audio.md)
+- 重击、射门或远程攻击需要衔接发力、追踪和破坏结果时，读[从发力到落点](references/force-transfer.md)。
+
 - [冲击帧设计、拆解与后期插帧](references/impact.md)
 - [看片、故障定位与试片复验](references/review.md)
 - [经验提议、授权和仓库维护](references/maintenance.md)
