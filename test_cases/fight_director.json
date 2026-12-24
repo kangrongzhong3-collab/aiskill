@@ -1799,6 +1799,13 @@
     {"id": "impact-choice-dash", "prompt": "持剑起势接台词", "must_include": ["同向细线", "字幕独立叠加"], "rubric": "只强化起势，避免虚构碰撞"},
     {"id": "impact-choice-miss", "prompt": "跃起避过横斩", "must_include": ["靴底与刃线之间的空隙", "只接破风声"], "rubric": "保留闪避结果"},
     {"id": "impact-redelivery", "prompt": "多组原包重新交付", "must_include": ["缺组和错序", "比对 SHA-256", "实际下载入口"], "rubric": "原包不变且交付状态可核实"},
-    {"id": "dash-blade-trail", "prompt": "追击时光带提前绕腰", "must_include": ["双方间距是否缩短", "刃后才留下", "脱离剑锋的时刻"], "rubric": "区分位移、挥剑与离体攻击"}
+    {"id": "dash-blade-trail", "prompt": "追击时光带提前绕腰", "must_include": ["双方间距是否缩短", "刃后才留下", "脱离剑锋的时刻"], "rubric": "区分位移、挥剑与离体攻击"},
+    {"id": "grade-default", "prompt": "普通续镜没有提醒锁色", "must_include": ["默认继承本场色调", "稳定续镜复用"]},
+    {"id": "grade-peak", "prompt": "上一镜在雷光最亮时切出", "must_include": ["同等受光强度接入", "瞬时染色不覆盖基准"]},
+    {"id": "grade-source", "prompt": "只有受染色的压缩截图", "must_include": ["勿虚构色值", "缺失项留待确认"]},
+    {"id": "grade-residue", "prompt": "雷光退去但火场仍在", "must_include": ["只撤去对应光源", "火场暖光"]},
+    {"id": "grade-reverse", "prompt": "反打从全景变近景", "must_include": ["按新朝向重算明暗", "不用整帧均色判断"]},
+    {"id": "grade-look", "prompt": "水墨和日漫分别如何保持颜色", "must_include": ["纸底与墨阶稳定", "固定阴影色阶"]},
+    {"id": "grade-drift", "prompt": "白绑带和背景一起偏蓝", "must_include": ["先校正白平衡", "同受光区域"]}
   ]
 }
