@@ -1810,6 +1810,11 @@
     {"id": "production-angle", "prompt": "斜后视角怎么选角色参考图？", "must_include": ["同侧斜后参考", "禁止镜像替换左右手"]},
     {"id": "production-onset", "prompt": "水系招式生成了实体武器", "must_include": ["源头和介质", "首次成形", "水面相连"]},
     {"id": "production-retest", "prompt": "两次成片剪点不同，如何比较？", "must_include": ["同一事件", "分别记录 A、B 实际时间", "计划秒数与实际成片长度分列"]},
-    {"id": "production-case", "prompt": "只确认了其中一个修改，如何记案例？", "must_include": ["仅归档该项", "新版本不自动取代已采用版本", "原稿和旧版本只读"]}
+    {"id": "production-case", "prompt": "只确认了其中一个修改，如何记案例？", "must_include": ["仅归档该项", "新版本不自动取代已采用版本", "原稿和旧版本只读"]},
+    {"id":"three-assets","prompt":"场景和两位对手各一张图，设计连续交锋","must_include":["三图编排","匹配条件","标为新设计"]},
+    {"id":"reverse-staging","prompt":"下一镜要接空中追击，上一招怎么办","must_include":["倒推上一招","离地原因","接触点和支撑点"]},
+    {"id":"motion-trail","prompt":"雾浪遮住挥刀人","must_include":["转体带出","弧内留空"]},
+    {"id":"finish-budget","prompt":"总长不变，结尾总漏掉建筑倒塌","must_include":["触发、命中、后果","回收重复蓄势"]},
+    {"id":"impact-weight","prompt":"轻挡接重击怎么剪","must_include":["轻挡","重击","大招","整组占时"]}
   ]
 }
