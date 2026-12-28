@@ -1815,6 +1815,11 @@
     {"id":"reverse-staging","prompt":"下一镜要接空中追击，上一招怎么办","must_include":["倒推上一招","离地原因","接触点和支撑点"]},
     {"id":"motion-trail","prompt":"雾浪遮住挥刀人","must_include":["转体带出","弧内留空"]},
     {"id":"finish-budget","prompt":"总长不变，结尾总漏掉建筑倒塌","must_include":["触发、命中、后果","回收重复蓄势"]},
-    {"id":"impact-weight","prompt":"轻挡接重击怎么剪","must_include":["轻挡","重击","大招","整组占时"]}
+    {"id":"impact-weight","prompt":"轻挡接重击怎么剪","must_include":["轻挡","重击","大招","整组占时"]},
+    {"id":"form-release","prompt":"花瓣变成光雨很突然","must_include":["花瓣里的细光逐条拉直","短拳不补蓄势"]},
+    {"id":"wave-marker","prompt":"领域像全屏滤镜","must_include":["波前到达前后","霜层留在原处"]},
+    {"id":"spring-support","prompt":"竹上起跳像悬浮","must_include":["脚离开后竹竿回弹"]},
+    {"id":"group-hit-order","prompt":"连续穿过三名追兵","must_include":["按路径先后受击","同时覆盖"]},
+    {"id":"preview-repeat","prompt":"开头高光怎么接回正片","must_include":["首次隐去的信息","连续动作默认不回放"]}
   ]
 }

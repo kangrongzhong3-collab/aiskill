@@ -20,7 +20,7 @@ description: "二维动漫、三维国漫 CG 与真人影视打斗导演。支�
 <!-- impact-tools-v1 -->
 收到“生成冲击帧”“做冲击帧”“出冲击帧的图”等制作请求，先读 references/impact.md。默认每张参考图做一组九宫格，拆出九张独立 PNG 并打包，精选合成无声短片，附插入建议。九格预览仅为中间结果，核验文件后才算交付。只要图时保留拆图包，省去视频。明确要求单张、指定数量、只要提示词或只分析时按要求缩小范围。缺工具时列明未完成项。
 
-快速位移、快速拼招、闪战或高速追退优先读 high-speed 与 exchanges，按需补查具体招式。单招拆解按类别选读 action-library，连招、拆招与连续追击读 exchanges 和 combat，多人交叉加 blocking。
+快速位移、快速拼招、闪战或高速追退优先读 high-speed 与 exchanges，按需补查具体招式。单招拆解按类别选读 action-library，连招、拆招与连续追击读 exchanges 和 combat，多人交叉、群战受击顺序加 blocking。借力起跳、场域传播读 environment，技能形态演化读 vfx，高光预告回接读 shot-links。
 
 建立或调用角色声线、多人配音、变声与跨镜人声续接时读 voice-profile 和 audio，涉及口型再读 dialogue。
 
