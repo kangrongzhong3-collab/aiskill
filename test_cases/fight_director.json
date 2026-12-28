@@ -1832,6 +1832,18 @@
     {"id":"dual-shaft-first","prompt":"先松杆，刃还在滑擦","must_include":["先松杆","滑擦仍可生火星"]},
     {"id":"friction-rest","prompt":"刀压住护腕不再滑动","must_include":["停滑但未分离","停止新生摩擦火星"]},
     {"id":"feint-cut","prompt":"备用俯拍提前露出封路手势，是否继承","must_include":["角色已做的动作","观众已见的信息","不收手重演"]},
-    {"id":"hidden-proof","prompt":"翼前后只见抓住和离开，能否认定主动放手","must_include":["首次可见证据","遮挡导致无法辨认","不可判断"]}
+    {"id":"hidden-proof","prompt":"翼前后只见抓住和离开，能否认定主动放手","must_include":["首次可见证据","遮挡导致无法辨认","不可判断"]},
+    {"id":"breach-path","prompt":"两侧敌人列队，主角跑过后没打到人","must_include":["首个截路点","转向落脚处","谁还能拦下一步"]},
+    {"id":"breach-cost","prompt":"连续突围总是提前变身摆姿","must_include":["支撑脚越过末道防线","从停止应敌起算","一次震退全场"]},
+    {"id":"reacquire","prompt":"烟尘后对手像瞬移回屋檐","must_include":["两镜共用檐角","全程可见就省略"]},
+    {"id":"new-leverage","prompt":"长刀连挑像重复命中","must_include":["新的发力条件","抬刃即停发"]},
+    {"id":"scale-pass","prompt":"小目标闪过盾面，像盾突然长大","must_include":["跨视点保留桥灯","盾沿留缝"]},
+    {"id":"lead-smear","prompt":"同色领队掠镜分身","must_include":["面罩边缘","只拉长衣摆"]},
+    {"id":"active-orbit","prompt":"变形后分不清哪一圈铜片在出手","must_include":["待命铜片","肩、腕、盾","灰度"]},
+    {"id":"one-release","prompt":"两次黑白画面是否就是两次命中","must_include":["放射强调接触","旋纹延续转向","不按闪帧次数"]},
+    {"id":"trial-clip","prompt":"拼版剪掉起招，人物很稳能否采用","must_include":["引导结束","末个采用帧","起招被裁"]},
+    {"id":"land-water","prompt":"风刃入河像第二次发招","must_include":["从断树外侧接续","锋尖前方仍是平水","不再蓄光"]},
+    {"id":"block-or-miss","prompt":"同一起手怎么区分挡剑和避开","must_include":["压低的肘","肩甲间留缝","木屑只从树干"]},
+    {"id":"wake-cut","prompt":"风刃跨段后浪线消失","must_include":["锋尖位置","尚未落下的碎屑","浪沟继续分开"]}
   ]
 }
