@@ -1806,6 +1806,10 @@
     {"id": "grade-residue", "prompt": "雷光退去但火场仍在", "must_include": ["只撤去对应光源", "火场暖光"]},
     {"id": "grade-reverse", "prompt": "反打从全景变近景", "must_include": ["按新朝向重算明暗", "不用整帧均色判断"]},
     {"id": "grade-look", "prompt": "水墨和日漫分别如何保持颜色", "must_include": ["纸底与墨阶稳定", "固定阴影色阶"]},
-    {"id": "grade-drift", "prompt": "白绑带和背景一起偏蓝", "must_include": ["先校正白平衡", "同受光区域"]}
+    {"id": "grade-drift", "prompt": "白绑带和背景一起偏蓝", "must_include": ["先校正白平衡", "同受光区域"]},
+    {"id": "production-angle", "prompt": "斜后视角怎么选角色参考图？", "must_include": ["同侧斜后参考", "禁止镜像替换左右手"]},
+    {"id": "production-onset", "prompt": "水系招式生成了实体武器", "must_include": ["源头和介质", "首次成形", "水面相连"]},
+    {"id": "production-retest", "prompt": "两次成片剪点不同，如何比较？", "must_include": ["同一事件", "分别记录 A、B 实际时间", "计划秒数与实际成片长度分列"]},
+    {"id": "production-case", "prompt": "只确认了其中一个修改，如何记案例？", "must_include": ["仅归档该项", "新版本不自动取代已采用版本", "原稿和旧版本只读"]}
   ]
 }

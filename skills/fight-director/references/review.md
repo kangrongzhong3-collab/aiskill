@@ -23,3 +23,5 @@
 Check identity drift, anatomy, attack-to-impact causality, fixed world axis, character travel, camera continuity, motion blur, environment stability and synchronized audio. Compare to baseline and retain failures in feedback. Correct one root cause at a time, retest passed cases, and never claim quality without viewing the generated result.
 
 空文本附片且上下文指向验片时，核对实际画面与声音，给出时间、证据、影响与最小修复。区分必须修正、建议优化、轻微瑕疵、可保留，说明直接用、剪辑修复、局部重做或整段重做的依据，指出可续接帧。未能核实的声源或动作明确标注。
+
+多版本复验、反馈记录和案例归档参照[制作与复盘](production.md)。

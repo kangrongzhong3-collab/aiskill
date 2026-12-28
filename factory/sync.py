@@ -38,6 +38,15 @@ def validate(folder, cases=None):
     if "<!-- impact-tools-v1 -->" in entry.splitlines():
         expected.update({"scripts/split_impact_grid.py", "scripts/build_impact_video.py",
                          "scripts/validate_impact_assets.py"})
+    # Older bundles linked these modules inline. Keep their backups restorable.
+    for name in ("giant-view.md", "force-transfer.md"):
+        if f"](references/{name})" in entry:
+            expected.add("references/" + name)
+    if "](references/production.md)" in entry:
+        expected.add("references/production.md")
+        expected.update({"templates/project/README.md", "templates/project/cases.md",
+                         "templates/project/S001/shot.md", "templates/project/S001/versions.md",
+                         "templates/project/S001/review.md"})
     if set(files) != expected or not entry.startswith("---\nname: fight-director\n"):
         raise ValueError("Unexpected identity or module list")
     text = read_skill(path)
