@@ -1826,6 +1826,12 @@
     {"id":"shaft-release","prompt":"乙带杆飞走，甲还扣着杆","must_include":["甲左手先松开","乙弃械","双方不松手"]},
     {"id":"sliding-glow","prompt":"热刃滑过护腕后分离","must_include":["刃纹随剑移动","实际接点","旧火星","刃光按设定延续"]},
     {"id":"discarded-wide","prompt":"剪掉的俯拍里已经换位了","must_include":["正式剪出状态","只借可靠地标","废片不推进剧情"]},
-    {"id":"montage-trial","prompt":"严格首帧能否先放拼版","must_include":["拼版引导仅作试验","一镜到底","首个完整动作","可用净时长"]}
+    {"id":"montage-trial","prompt":"严格首帧能否先放拼版","must_include":["拼版引导仅作试验","一镜到底","首个完整动作","可用净时长"]},
+    {"id":"wing-release-proof","prompt":"振翼遮住放枪，如何看清甲主动松手","must_include":["掌缘与杆身之间露出空隙","只需交代归属"]},
+    {"id":"dual-blade-first","prompt":"热刃先离腕，左手仍锁杆","must_include":["刃先离腕","杆仍受限"]},
+    {"id":"dual-shaft-first","prompt":"先松杆，刃还在滑擦","must_include":["先松杆","滑擦仍可生火星"]},
+    {"id":"friction-rest","prompt":"刀压住护腕不再滑动","must_include":["停滑但未分离","停止新生摩擦火星"]},
+    {"id":"feint-cut","prompt":"备用俯拍提前露出封路手势，是否继承","must_include":["角色已做的动作","观众已见的信息","不收手重演"]},
+    {"id":"hidden-proof","prompt":"翼前后只见抓住和离开，能否认定主动放手","must_include":["首次可见证据","遮挡导致无法辨认","不可判断"]}
   ]
 }
