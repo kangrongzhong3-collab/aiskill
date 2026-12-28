@@ -1820,6 +1820,12 @@
     {"id":"wave-marker","prompt":"领域像全屏滤镜","must_include":["波前到达前后","霜层留在原处"]},
     {"id":"spring-support","prompt":"竹上起跳像悬浮","must_include":["脚离开后竹竿回弹"]},
     {"id":"group-hit-order","prompt":"连续穿过三名追兵","must_include":["按路径先后受击","同时覆盖"]},
-    {"id":"preview-repeat","prompt":"开头高光怎么接回正片","must_include":["首次隐去的信息","连续动作默认不回放"]}
+    {"id":"preview-repeat","prompt":"开头高光怎么接回正片","must_include":["首次隐去的信息","连续动作默认不回放"]},
+    {"id":"air-wing","prompt":"近翼快遮住剑尖，是否拉远双方","must_include":["剑尖扫弧","近翼下拍范围","闪避出口","近翼折叠角"]},
+    {"id":"feint-intent","prompt":"怎样区分故意停追和误判","must_include":["停追诱敌","回收路线","失误不补预判"]},
+    {"id":"shaft-release","prompt":"乙带杆飞走，甲还扣着杆","must_include":["甲左手先松开","乙弃械","双方不松手"]},
+    {"id":"sliding-glow","prompt":"热刃滑过护腕后分离","must_include":["刃纹随剑移动","实际接点","旧火星","刃光按设定延续"]},
+    {"id":"discarded-wide","prompt":"剪掉的俯拍里已经换位了","must_include":["正式剪出状态","只借可靠地标","废片不推进剧情"]},
+    {"id":"montage-trial","prompt":"严格首帧能否先放拼版","must_include":["拼版引导仅作试验","一镜到底","首个完整动作","可用净时长"]}
   ]
 }
