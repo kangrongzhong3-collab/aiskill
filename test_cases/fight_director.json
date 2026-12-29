@@ -1844,6 +1844,14 @@
     {"id":"trial-clip","prompt":"拼版剪掉起招，人物很稳能否采用","must_include":["引导结束","末个采用帧","起招被裁"]},
     {"id":"land-water","prompt":"风刃入河像第二次发招","must_include":["从断树外侧接续","锋尖前方仍是平水","不再蓄光"]},
     {"id":"block-or-miss","prompt":"同一起手怎么区分挡剑和避开","must_include":["压低的肘","肩甲间留缝","木屑只从树干"]},
-    {"id":"wake-cut","prompt":"风刃跨段后浪线消失","must_include":["锋尖位置","尚未落下的碎屑","浪沟继续分开"]}
+    {"id":"wake-cut","prompt":"风刃跨段后浪线消失","must_include":["锋尖位置","尚未落下的碎屑","浪沟继续分开"]},
+    {"id":"breach-proof","prompt":"三道剑光是否说明连续突围成功","must_include":["连击看敌人","突围看人物","光痕数量"]},
+    {"id":"wing-size","prompt":"展翼后脸仍可见但主角缩小了","must_include":["头顶到腰带","翼尖可越框","全翼剪影"]},
+    {"id":"endpoint-place","prompt":"单纯推近却让风眼换边，托球像第二招","must_include":["遮住人物","只换尾图背景","只改手势"]},
+    {"id":"burst-overlap","prompt":"冲镜同时后方仍须交锋","must_include":["开始持续变大","最后一次有效打击","飘尘不算","胜利肖像"]},
+    {"id":"wind-chain","prompt":"风压把敌人吹走，落地雷是否已连锁","must_include":["第二名敌人","落地扬石","封路雷"]},
+    {"id":"palm-flow","prompt":"风雷从肩背移到掌心像重新蓄力","must_include":["风沿袖口","雷沿同一路径"]},
+    {"id":"swarm-proof","prompt":"召唤群龙只绕场，如何交代命中与表情","must_include":["前排龙首","冲撞距离","表情重音"]},
+    {"id":"summon-target","prompt":"巨火球震裂地面能否证明飞兽被击中","must_include":["飞行轨迹","地裂只能证明","体积和亮度递减"]}
   ]
 }
