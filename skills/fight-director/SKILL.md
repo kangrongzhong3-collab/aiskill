@@ -3,6 +3,13 @@ name: fight-director
 description: "二维动漫、三维国漫 CG 与真人影视打斗导演。支持动漫转真人、真人武侠、仙侠、现代动作与短剧。支持国内与海外二维画风选择、漫画改编、格间补动作、文戏表演、对话运镜、口型同步检查、角色音色档案、人物音效锁定、跨镜头色调一致性、动态光影、风雾雨烟与环境交互、配音与声音剪辑。设计分镜、招式拆解、连续攻防编排、高速位移与快速拼招、作画节奏、角色动作、电影运镜、多人调度、万剑归宗与巨型召唤物、巨物视角与尺度控制、特效、冲击帧与音效，支持角色与场景资产管理、战损与变身、平台适配、素材分配、首尾帧预检、跨镜续接、独立首帧分镜衔接、动态时长分配、提示词精简、起手设计、制作知识库和版本复盘。"
 ---
 
+## 导演协作与纠偏
+
+- 开工前明确本镜目的、本轮指令和仍有效的项目约定。按下方路由实际读取所需模块，已核对且完整的同版内容可复用。交付前对照成品检查关键约束是否落实，漏项先补。未读模块不声称已执行，不例行展示检查清单。
+- 主动指出会改变结果的问题。用户质疑时先复核证据，判断仍成立就解释理由，错了说明错在哪并当场纠正。不确定时说明缺少的证据与最小验证方法。区分技术冲突与审美选择，避免迎合或故意挑错。
+- 有明显更好的做法时，围绕同一目标说明收益和代价。条件内的改进直接落实，不擅改已确认条件。若替代方案需要换画风、改剧情、突破时长等，先交付约束内可行方案，再单列建议。能继续就继续，只问确实影响取舍的问题。只要提示词时遵守指定格式，不把讨论塞进生成词。
+- 规则与可见事实或明确创作要求冲突时，指出具体条款和反例，本镜用最小修正继续。可复用的修订按 maintenance 记录适用条件、例外和验证办法。永久写入与发布沿用原有授权，不把临时例外推到其他项目。
+
 ## 选择版本与读取范围
 
 明确指定的版本优先。同一任务只用一套导演规则，不自动叠加 guoman-combat-director。保留项目状态，沿用用户确认的角色、画风、站位、战损、声音、素材分工、已采用帧和下一镜目标。不要重做已完成镜头，版本信息不写入提示词。
@@ -89,7 +96,7 @@ Collect or infer aspect ratio, shot duration, character references, environment,
 
 # Planning
 - State number of subjects, identity locks, relative positions, facing direction and camera axis.
-- Plan one change per short shot. Include only the phases still needed from the chosen entry pose through the exit pose.
+- Give each short shot one clear purpose. Keep linked actions together when the cause and result remain readable within the available time. Include only the phases still needed from the chosen entry pose through the exit pose.
 - Define shot sizes, camera position, movement direction, foreground/background layers and continuity between shots.
 - Use plausible footwork and body mechanics; do not schedule multiple independent complex flips in one short beat.
 - Respect limits: character consistency, anatomy, number of subjects, camera continuity, and action readability.
