@@ -1856,6 +1856,13 @@
     {"id":"collab-read","prompt":"只加载入口就说按技能完成了","must_include":["实际读取","对照成品","未读模块"]},
     {"id":"collab-pushback","prompt":"用户质疑后是否直接改口","must_include":["先复核证据","判断仍成立","不确定"]},
     {"id":"collab-choice","prompt":"更好的方案要换机位，但用户锁定固定镜头","must_include":["收益和代价","不擅改已确认条件"]},
-    {"id":"collab-repair","prompt":"技能默认值与素材冲突","must_include":["当场纠正","反例","沿用原有授权"]}
+    {"id":"collab-repair","prompt":"技能默认值与素材冲突","must_include":["当场纠正","反例","沿用原有授权"]},
+    {"id":"face-panel","prompt":"三视图还要演对白","must_include":["头顶至锁骨","眉眼间距","独立裁取"]},
+    {"id":"face-optional","prompt":"只要背面跑姿或长兵器挤占头像","must_include":["背面全身图","另出头像","完整兵器"]},
+    {"id":"avatar-link","prompt":"本体不动法相自己跑了","must_include":["腰腹留在宿主背后","独立召唤兽"]},
+    {"id":"avatar-axis","prompt":"斜上压力波变圆盘","must_include":["拳面到格挡点","旋转限于蓄力前臂"]},
+    {"id":"incoming-match","prompt":"切到防守方又从头飞一次","must_include":["前缘距武器","一臂","已越过的地标"]},
+    {"id":"shaft-brace","prompt":"接招变成前刺","must_include":["戟杆横在胸前","两手之间","屈肘、退肩、后滑"]},
+    {"id":"impact-recheck","prompt":"格挡插闪帧后像命中两次","must_include":["有无冲击帧","主撞击声","旧雾"]}
   ]
 }
