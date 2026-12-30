@@ -1860,7 +1860,7 @@
     {"id":"face-panel","prompt":"三视图还要演对白","must_include":["头顶至锁骨","眉眼间距","独立裁取"]},
     {"id":"face-optional","prompt":"只要背面跑姿或长兵器挤占头像","must_include":["背面全身图","另出头像","完整兵器"]},
     {"id":"avatar-link","prompt":"本体不动法相自己跑了","must_include":["腰腹留在宿主背后","独立召唤兽"]},
-    {"id":"avatar-axis","prompt":"斜上压力波变圆盘","must_include":["拳面到格挡点","旋转限于蓄力前臂"]},
+    {"id":"avatar-axis","prompt":"斜上压力波变圆盘","must_include":["拳面到格挡点","特效可绕行进方向旋转"]},
     {"id":"incoming-match","prompt":"切到防守方又从头飞一次","must_include":["前缘距武器","一臂","已越过的地标"]},
     {"id":"shaft-brace","prompt":"接招变成前刺","must_include":["戟杆横在胸前","两手之间","屈肘、退肩、后滑"]},
     {"id":"impact-recheck","prompt":"格挡插闪帧后像命中两次","must_include":["有无冲击帧","主撞击声","旧雾"]}
