@@ -1863,6 +1863,11 @@
     {"id":"avatar-axis","prompt":"斜上压力波变圆盘","must_include":["拳面到格挡点","特效可绕行进方向旋转"]},
     {"id":"incoming-match","prompt":"切到防守方又从头飞一次","must_include":["前缘距武器","一臂","已越过的地标"]},
     {"id":"shaft-brace","prompt":"接招变成前刺","must_include":["戟杆横在胸前","两手之间","屈肘、退肩、后滑"]},
-    {"id":"impact-recheck","prompt":"格挡插闪帧后像命中两次","must_include":["有无冲击帧","主撞击声","旧雾"]}
+    {"id":"impact-recheck","prompt":"格挡插闪帧后像命中两次","must_include":["有无冲击帧","主撞击声","旧雾"]},
+    {"id":"impact-subject","prompt":"三轮都是重击，怎样看清僵持、反击和胜负？","must_include":["双人剪影","承受反击的一方","完整反转留给决胜一击","禁闪时靠形变"]},
+    {"id":"impact-held","prompt":"两件兵器已经抵住，再发力破防怎么剪？","must_include":["二次发力或破防","不重演起手","接点稳定","压暗和扩散可沿用原画"]},
+    {"id":"wave-loudness","prompt":"混合音轨最响的一刻在气浪扩散时，撞击声一定晚了吗？","must_include":["接触声对准交点","响度峰值可随扩散","单凭峰值无法确定声源"]},
+    {"id":"impact-cutaway","prompt":"近景交锋前夹了一格远景，是否都要删掉？","must_include":["单帧异景","相邻同机位画面等长替换","刻意插镜且方向清楚时保留"]},
+    {"id":"counter-aftermath","prompt":"防守者落地后借尘幕反攻，结尾如何表现双方付出的代价？","must_include":["认出受击落点","反攻征兆","开场道具","同一地标的战损"]}
   ]
 }
